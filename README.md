@@ -2,8 +2,8 @@
 
 based on [calcit-http](https://github.com/calcit-lang/calcit-http).
 
-使用者注意：当前源码配对 Calcit **0.58.0**、HTTP **0.4.10** 和
-Stir Template **0.2.13**。更新依赖后，请为目标架构重新构建原生动态库。
+使用者注意：当前源码配对 Calcit **0.58.1**、HTTP **0.4.11** 和
+Stir Template **0.2.14**。更新依赖后，请为目标架构重新构建原生动态库。
 
 路由通过 HTTP 的具名 `Request` 读取路径和请求体。无请求体时，
 `/post-json` 仍返回 `"sent-data": null`，未知路由仍回显原始请求。
