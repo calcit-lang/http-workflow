@@ -23,6 +23,9 @@
             serve-http!
               Some $ {} $ :port 4000
               fn (raw)
+                hint-fn $ Fn (Map Tag Dynamic)
+                  -> $ Map Tag ResponseValue
+                  :open :host
                 match
                   on-request $ http.core/decode-request raw
                   (:some response) response
@@ -63,10 +66,16 @@
                 json-pretty $ {} (:message "|a piece of json") (:status false)
               |/post-json $ let
                   text $ .unwrap-or (:body request) |
-                  data $ json-parse $ if (= text |) |null text
+                  data $ match
+                    json:parse $ if (= text |) |null text
+                    (:ok value) value
+                    (:err error) (raise error)
                 println "|POST data:" data
-                Some $ ok-response |application/json $ json-pretty
-                  {} (:message "|another piece of json") (:status false) (:sent-data data)
+                Some $ ok-response |application/json $ json:pretty
+                  JsonValue :object $ {}
+                    |message $ JsonValue :string "|another piece of json"
+                    |status $ JsonValue :bool false
+                    |sent-data data
               _ None
           :examples $ []
           :schema $ quote $ Fn http.core/Request

@@ -2,8 +2,8 @@
 
 based on [calcit-http](https://github.com/calcit-lang/calcit-http).
 
-使用者注意：当前源码配对 Calcit **0.61.0**、HTTP **0.4.12** 和
-Stir Template **0.2.15**。更新依赖后，请为目标架构重新构建原生动态库。
+使用者注意：当前源码配对 Calcit **0.62.0-alpha.4**、HTTP **0.4.15** 和
+Stir Template **0.2.18**（该依赖仍声明 0.61）。更新依赖后，请为目标架构重新构建原生动态库。
 
 路由通过 HTTP 的具名 `Request` 读取路径和请求体。无请求体时，
 `/post-json` 仍返回 `"sent-data": null`，未知路由仍回显原始请求。
@@ -27,7 +27,8 @@ calcit calcit.cirru --entry server
 它约束值域，不表达按键区分的完整响应结构。四处重复的成功响应统一使用 `ok-response`，
 该构造函数固定原状态与 200 状态码，并要求 Content-Type 和正文均为 String。
 不把 HTTP wire Map 改为 Struct，不改变路由或监听配置。未来添加其他响应值时须先明确类型合同。
-请求和解析后的任意 JSON 仍保留真实开放边界，JSON false、0、null 等值不会被响应 union 限制。
+原生 HTTP 请求保留受检的开放边界；POST JSON 使用封闭 `JsonValue`，false、0、null 和嵌套结构继续原样返回。JSON 的格式化细节和服务日志中的值表示可能变化。
+无效 JSON 会返回 500 并导致示例进程退出，这是原有问题，见 [issue #60](https://github.com/calcit-lang/http-workflow/issues/60)。
 Caps strict、toolchain、全定义检查及完整 strict 已通过；隔离负例确认 Bool 正文/Bool header 被拒绝，
 构造函数也拒绝 Number 正文/Content-Type。每个负例单独检查，不将混合诊断中的 passed 行当作独立证明。
 原 JSON/HTML/POST smoke 在隔离回环进程中通过，并验证了 Unicode、false、0、null、数组和默认路由。
@@ -40,9 +41,9 @@ JSON parsing and pretty-printing use Calcit built-ins; the archived native
 `calcit-json` module is no longer needed. Requests retain their heterogeneous
 `Map<Tag,Dynamic>` boundary. The handler's self-owned response values use the
 closed `ResponseValue` union while keeping the ordinary Map wire format.
-Path and body values are decoded as `Option<String>` before use. Arbitrary parsed
-JSON is echoed unchanged inside the serialized response body, so that payload
-intentionally remains Dynamic.
+Path and body values are decoded as `Option<String>` before use. POST JSON is
+parsed into closed `JsonValue` and echoed with the same JSON values; the
+formatting and debug representation may differ.
 
 CI retains the existing localhost JSON, HTML, and POST smoke test. This native
 server example has no frontend artifact and needs no COS upload configuration.
