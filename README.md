@@ -28,7 +28,7 @@ calcit calcit.cirru --entry server
 该构造函数固定原状态与 200 状态码，并要求 Content-Type 和正文均为 String。
 不把 HTTP wire Map 改为 Struct，不改变路由或监听配置。未来添加其他响应值时须先明确类型合同。
 原生 HTTP 请求保留受检的开放边界；POST JSON 使用封闭 `JsonValue`，false、0、null 和嵌套结构继续原样返回。JSON 的格式化细节和服务日志中的值表示可能变化。
-无效 JSON 会返回 500 并导致示例进程退出，这是原有问题，见 [issue #60](https://github.com/calcit-lang/http-workflow/issues/60)。
+无效 JSON 返回 HTTP 400 和通用错误信息，服务继续处理后续请求；空 body 仍按 null 处理。
 Caps strict、toolchain、全定义检查及完整 strict 已通过；隔离负例确认 Bool 正文/Bool header 被拒绝，
 构造函数也拒绝 Number 正文/Content-Type。每个负例单独检查，不将混合诊断中的 passed 行当作独立证明。
 原 JSON/HTML/POST smoke 在隔离回环进程中通过，并验证了 Unicode、false、0、null、数组和默认路由。
