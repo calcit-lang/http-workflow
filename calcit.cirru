@@ -66,16 +66,20 @@
                 json-pretty $ {} (:message "|a piece of json") (:status false)
               |/post-json $ let
                   text $ .unwrap-or (:body request) |
-                  data $ match
-                    json:parse $ if (= text |) |null text
-                    (:ok value) value
-                    (:err error) (raise error)
-                println "|POST data:" data
-                Some $ ok-response |application/json $ json:pretty
-                  JsonValue :object $ {}
-                    |message $ JsonValue :string "|another piece of json"
-                    |status $ JsonValue :bool false
-                    |sent-data data
+                match
+                  json:parse $ if (= text |) |null text
+                  (:ok data)
+                    do (println "|POST data:" data)
+                      Some $ ok-response |application/json $ json:pretty
+                        JsonValue :object $ {}
+                          |message $ JsonValue :string "|another piece of json"
+                          |status $ JsonValue :bool false
+                          |sent-data data
+                  (:err _)
+                    Some $ {} (:status :error) (:code 400)
+                      :headers $ {} $ :content-type |application/json
+                      :body $ json:pretty $ JsonValue :object
+                        {} $ |error $ JsonValue :string "|Invalid JSON"
               _ None
           :examples $ []
           :schema $ quote $ Fn http.core/Request

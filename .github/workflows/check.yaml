@@ -88,3 +88,8 @@ jobs:
           jq -e '.["sent-data"] == {"hello":"calcit","text":"中文🌱","flag":false,"count":0,"value":null}' "$RUNNER_TEMP/http-workflow-post-json.txt"
           curl --fail --silent --connect-timeout 2 --max-time 5 --request POST --data '' \
             http://127.0.0.1:4000/post-json | jq -e 'has("sent-data") and .["sent-data"] == null'
+
+          status=$(curl --silent --show-error --connect-timeout 2 --max-time 5 --output "$RUNNER_TEMP/http-workflow-invalid.json" --write-out '%{http_code}' --request POST --data '{bad' http://127.0.0.1:4000/post-json)
+          test "$status" = 400
+          jq -e '.error == "Invalid JSON"' "$RUNNER_TEMP/http-workflow-invalid.json"
+          curl --fail --silent --connect-timeout 2 --max-time 5 http://127.0.0.1:4000/json | jq -e '.message == "a piece of json"'
