@@ -94,5 +94,7 @@ jobs:
           jq -e '.error == "Invalid JSON"' "$RUNNER_TEMP/http-workflow-invalid.json"
           curl --fail --silent --connect-timeout 2 --max-time 5 http://127.0.0.1:4000/json | jq -e '.message == "a piece of json"'
           grep --fixed-strings 'Handling request:' "$RUNNER_TEMP/http-workflow-server.log"
-          ! grep --fixed-strings 'synthetic-log-probe-63' "$RUNNER_TEMP/http-workflow-server.log"
-          ! grep --fixed-strings 'synthetic-query-probe-63' "$RUNNER_TEMP/http-workflow-server.log"
+          if grep --extended-regexp 'synthetic-(log|query)-probe-63' "$RUNNER_TEMP/http-workflow-server.log"; then
+            echo 'Request log contains body or query data'
+            exit 1
+          fi
