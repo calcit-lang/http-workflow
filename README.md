@@ -11,8 +11,7 @@ HTTP 的配置参数现在用 `Option :some` 包装，示例沿用原端口和�
 此项目仅为 native HTTP 开发示例，不部署或重启任何服务。
 
 示例默认监听配置保持不变，不能当作已认证的生产接口；本地试用应显式绑定回环，
-不要提交真实敏感内容。当前原日志会输出请求 body 和解析后的 POST 内容，
-日志收敛另见 [issue #24](https://github.com/calcit-lang/http-workflow/issues/24)。
+不要提交真实敏感内容。请求日志只输出方法和路径，不输出查询字符串、请求体或解析后的 POST 内容；路径本身仍可能包含用户数据。
 
 ### Usages
 
@@ -57,7 +56,7 @@ PR 另用现有 `program-diff --fail-on-widening` 拒绝返回槽退回 Dynamic 
 `Option<String>`，handler 的输入输出从整体 Dynamic 收窄为 `Map<Tag,Dynamic>`，
 并使用当前 match / Option 方法。两入口继续 native，回退时应成套还原工具链和依赖。
 
-strict 仍如实记录原始请求、解析后的开放 JSON 和缺失 POST body 对应的 nil；
+strict 仍如实记录原始请求的开放边界和缺失 POST body 对应的 nil；
 响应输出的 Dynamic 由实际可证明的 union 替代，不以强转隐藏边界。本地验收不代表所有平台的运行支持。
 
 ### Workflow
