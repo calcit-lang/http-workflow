@@ -2,7 +2,7 @@
 
 based on [calcit-http](https://github.com/calcit-lang/calcit-http).
 
-使用者注意：当前源码配对 Calcit **0.62.0-alpha.4**、HTTP **0.4.15** 和
+使用者注意：当前源码配对 Calcit **0.62.0-alpha.5**、HTTP **0.4.15** 和
 Stir Template **0.2.18**（该依赖仍声明 0.61）。更新依赖后，请为目标架构重新构建原生动态库。
 
 路由通过 HTTP 的具名 `Request` 读取路径和请求体。无请求体时，
