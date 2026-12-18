@@ -23,7 +23,7 @@
             serve-http!
               Some $ {} $ :port 4000
               fn (raw)
-                hint-fn $ Fn (Map Tag Dynamic)
+                fn-type $ Fn (Map Tag Dynamic)
                   -> $ Map Tag ResponseValue
                   :open :host
                 match
