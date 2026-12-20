@@ -1,5 +1,5 @@
 
-{} (:calcit-version |0.67.1)
+{} (:calcit-version |0.69.5)
   :version |0.0.15
-  :dependencies $ {} (|calcit-lang/calcit-http |0.4.21)
-    |calcit-lang/stir-template |0.2.20
+  :dependencies $ {} (|calcit-lang/calcit-http |0.4.22)
+    |calcit-lang/stir-template |0.2.22
