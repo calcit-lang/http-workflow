@@ -3,22 +3,17 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |app
   :entries $ {}
-    :default $ {} (:description |) (:init-fn 'app.main/main!) (:mode :native) (:reload-fn 'app.main/reload!) (:target :native)
-      :feature-policy $ {}
+    :default $ {} (:init-fn 'app.main/main!) (:mode :native) (:reload-fn 'app.main/reload!) (:target :native)
       :modules $ [] |calcit-http/ |stir-template/
-      :type-slots $ {}
-    :server $ {} (:description |) (:init-fn 'app.main/demo-server!) (:mode :native) (:reload-fn 'app.main/reload!) (:target :native)
-      :feature-policy $ {}
+    :server $ {} (:init-fn 'app.main/demo-server!) (:mode :native) (:reload-fn 'app.main/reload!) (:target :native)
       :modules $ [] |calcit-http/ |stir-template/
-      :type-slots $ {}
   :files $ {} $ 'app.main
     %{} 'FileEntry
       :defs $ {}
-        'ResponseValue $ %{} 'CodeEntry (:doc |)
+        'ResponseValue $ %{} 'CodeEntry
           :code $ quote $ defunion ResponseValue Tag Number String (Map Tag String)
-          :examples $ []
           :schema $ quote UnionDef
-        'demo-server! $ %{} 'CodeEntry (:doc |)
+        'demo-server! $ %{} 'CodeEntry
           :code $ quote $ defn demo-server! ()
             serve-http!
               Some $ {} $ :port 4000
@@ -31,25 +26,21 @@
                   (:some response) response
                   (:none)
                     ok-response |text/json $ format-cirru-edn raw
-          :examples $ []
           :schema $ quote $ Fn (-> FfiTask) (:features :io)
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! () (demo-server!)
-          :examples $ []
           :schema $ quote $ Fn (-> FfiTask) (:features :io)
-        'mid-call $ %{} 'CodeEntry (:doc |)
+        'mid-call $ %{} 'CodeEntry
           :code $ quote $ defn mid-call () (println "|Calling internal function") &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io)
-        'ok-response $ %{} 'CodeEntry (:doc |)
+        'ok-response $ %{} 'CodeEntry
           :code $ quote $ defn ok-response (content-type response-body)
             {} (:status :ok) (:code 200)
               :headers $ {} $ :content-type content-type
               :body response-body
-          :examples $ []
           :schema $ quote $ Fn String String
             -> $ Map Tag ResponseValue
-        'on-request $ %{} 'CodeEntry (:doc |)
+        'on-request $ %{} 'CodeEntry
           :code $ quote $ defn on-request (request)
             println "|Handling request:" (:method request) (:path request)
             match (:path request)
@@ -80,18 +71,15 @@
                       :body $ json:pretty $ JsonValue :object
                         {} $ |error $ JsonValue :string "|Invalid JSON"
               _ None
-          :examples $ []
           :schema $ quote $ Fn http.core/Request
             -> $ Option $ Map Tag ResponseValue
             :features :io
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! () (println |Reload) &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.main
-          :require
-            http.core :refer $ serve-http!
-            stir-template.ui :as ui
-            stir-template.core :refer $ TypedHtmlElement typed-node-to-legacy
-            stir-template.alias :refer $ make-page
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.main $ :require
+          http.core :refer $ serve-http!
+          stir-template.ui :as ui
+          stir-template.core :refer $ TypedHtmlElement typed-node-to-legacy
+          stir-template.alias :refer $ make-page
