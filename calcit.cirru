@@ -3,10 +3,10 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |app
   :entries $ {}
-    :default $ {} (:init-fn 'app.main/main!) (:mode :native) (:reload-fn 'app.main/reload!) (:target :native)
-      :modules $ [] |calcit-http/ |stir-template/
-    :server $ {} (:init-fn 'app.main/demo-server!) (:mode :native) (:reload-fn 'app.main/reload!) (:target :native)
-      :modules $ [] |calcit-http/ |stir-template/
+    :default $ {} (:init-fn 'app.main/main!) (:reload-fn 'app.main/reload!) (:target :native)
+      :modules $ []
+    :server $ {} (:init-fn 'app.main/demo-server!) (:reload-fn 'app.main/reload!) (:target :native)
+      :modules $ []
   :files $ {} $ 'app.main
     %{} 'FileEntry
       :defs $ {}
@@ -21,11 +21,12 @@
                 fn-type $ Fn (Map Tag Dynamic)
                   -> $ Map Tag ResponseValue
                   :open :host
-                match
-                  on-request $ http.core/decode-request raw
-                  (:some response) response
-                  (:none)
-                    ok-response |text/json $ format-cirru-edn raw
+                let
+                    req $ http.core/decode-request raw
+                  match (on-request req)
+                    (:some response) response
+                    (:none)
+                      ok-response |text/json $ format-cirru-edn-as req http.core/Request
           :schema $ quote $ Fn (-> FfiTask) (:features :io)
         'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! () (demo-server!)
